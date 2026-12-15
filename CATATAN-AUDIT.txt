@@ -1,0 +1,17 @@
+NYEMILFLOW - TAHAP LANJUTAN: LOGIN DAN PENGAMANAN API
+
+Yang ditambahkan:
+1. Login aplikasi menggunakan APP_PASSWORD (disimpan sebagai environment variable Netlify, bukan di kode).
+2. Sesi login bertanda tangan HMAC-SHA256, masa berlaku 12 jam.
+3. Semua permintaan data selain login wajib membawa token sesi yang diverifikasi di Netlify Function.
+4. API_SECRET tetap berada di server Netlify dan tidak dikirim ke browser.
+5. Jika sesi berakhir, aplikasi meminta login kembali.
+6. Konfigurasi env dan instruksi deploy ditambahkan di README.
+
+PENTING: ZIP ini belum aktif di situs sampai Anda mengunggah isi ZIP ke GitHub dan Netlify melakukan deploy.
+Environment variables wajib: APP_PASSWORD, SESSION_SECRET, APPS_SCRIPT_URL, API_SECRET.
+APP_PASSWORD: buat kata sandi kuat dan unik. SESSION_SECRET: string acak minimal 32 karakter.
+Jangan mengirimkan nilai rahasia tersebut ke chat atau memasukkannya ke source code.
+
+Pemeriksaan lokal yang dilakukan: node --check app.js dan netlify/functions/api.js.
+Belum dilakukan: uji browser end-to-end, uji koneksi spreadsheet live, dan deploy produksi.

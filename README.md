@@ -47,3 +47,13 @@ Aplikasi web responsif untuk database bahan/menu, kalkulator HPP, pencatatan pen
 3. Buka **Kalkulator HPP**, susun bahan per porsi, hitung, lalu simpan menu.
 4. Catat pemasukan dan HPP total di **Penjualan**. Catat biaya lain sebagai pengeluaran.
 5. Buka **Laporan** dan pilih periode untuk melihat rekap atau ekspor CSV.
+
+
+## Konfigurasi keamanan login (wajib)
+Di Netlify > Site configuration > Environment variables, tambahkan:
+- `APP_PASSWORD`: kata sandi login aplikasi yang kuat dan unik.
+- `SESSION_SECRET`: rahasia acak minimal 32 karakter.
+- `APPS_SCRIPT_URL`: URL Web App Google Apps Script yang berakhiran `/exec`.
+- `API_SECRET`: token yang sama dengan `API_SECRET` di Script Properties Apps Script.
+Deploy ulang setelah variabel disimpan. Jangan pernah memasukkan API_SECRET ke file frontend.
+Sesi login berlaku 12 jam. Gunakan HTTPS (Netlify sudah menyediakan HTTPS).
