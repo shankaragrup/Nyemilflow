@@ -1,0 +1,57 @@
+NYEMILFLOW TELEGRAM ASSISTANT — PANDUAN PEMASANGAN
+
+FITUR TAHAP 1
+- Input bahan baku melalui /bahan dengan konfirmasi tombol sebelum disimpan.
+- Hitung HPP melalui /hpp dengan bahan yang sudah ada di database.
+- Rekomendasi harga jual melalui /harga.
+- Semua baca/tulis data menggunakan Google Apps Script dan Google Sheets yang sama dengan Nyemilflow.
+
+FILE BARU
+- netlify/functions/telegram.js
+- netlify/functions/telegram-setup.js
+
+ENVIRONMENT VARIABLES NETLIFY
+Pastikan variabel lama tetap ada:
+- APPS_SCRIPT_URL
+- API_SECRET
+- APP_PASSWORD
+- SESSION_SECRET
+
+Tambahkan variabel baru:
+- TELEGRAM_BOT_TOKEN = token bot dari BotFather (jangan masukkan ke GitHub)
+- TELEGRAM_WEBHOOK_SECRET = string acak 32-64 karakter, hanya huruf/angka/underscore/dash
+- TELEGRAM_SETUP_KEY = string acak panjang untuk mengunci endpoint setup webhook
+- TELEGRAM_ALLOWED_CHAT_ID = kosongkan sementara pada deploy pertama
+
+URUTAN AKTIVASI
+1. Upload/commit semua file proyek ini ke GitHub. Jangan menghapus file lama.
+2. Di Netlify > Site configuration > Environment variables, tambahkan variabel baru di atas. Simpan token bot hanya di Netlify.
+3. Deploy ulang.
+4. Jalankan setup webhook sekali dengan POST ke:
+   https://NAMA-SITUS.netlify.app/.netlify/functions/telegram-setup
+   Header: Authorization: Bearer ISI_TELEGRAM_SETUP_KEY
+   Body: {}
+   Cara termudah: gunakan Postman/Insomnia atau terminal. Jangan menaruh token bot di URL.
+5. Buka bot Telegram dan kirim /start. Karena TELEGRAM_ALLOWED_CHAT_ID masih kosong, bot akan membalas Chat ID Anda saja dan belum mengizinkan perintah lain.
+6. Masukkan angka Chat ID itu ke Netlify Environment Variable TELEGRAM_ALLOWED_CHAT_ID.
+7. Deploy ulang. Kirim /start lagi. Bot sekarang hanya melayani Chat ID yang diizinkan.
+8. Setelah aktif, hapus TELEGRAM_SETUP_KEY dari Netlify atau ganti dengan nilai acak baru setelah webhook berhasil dipasang.
+
+FORMAT PERINTAH
+Input bahan:
+/bahan Susu UHT 1 L harga 20000
+/bahan Gula pasir 1 kg harga 18000
+
+HPP (target margin opsional; default 60%):
+/hpp 60%: Susu UHT 100 ml, Gula pasir 20 gr
+
+Harga jual:
+/harga 4800 60%
+
+CATATAN
+- Input bahan melalui Telegram meminta konfirmasi tombol sebelum menyimpan.
+- Nama bahan untuk HPP harus cocok dengan nama bahan di database.
+- Konversi otomatis: L ke ml, kg ke gr. Satuan hitungan seperti pcs/dus/pack harus cocok.
+- Bot ini tahap awal: belum mendukung edit/hapus bahan, resep tersimpan, stok, transaksi, atau multi-user.
+- HPP tahap awal menghitung total bahan sesuai takaran; belum memasukkan biaya tambahan/overhead kecuali ditambahkan pada pengembangan berikutnya.
+- Jangan pernah commit token bot, secret webhook, setup key, API_SECRET, atau password ke GitHub.

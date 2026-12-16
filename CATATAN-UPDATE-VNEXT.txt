@@ -1,0 +1,12 @@
+NYEMILFLOW vNEXT — CATATAN PERUBAHAN
+
+1. Tema visual utama diganti dari hijau ke biru pada seluruh stylesheet.
+2. Ukuran tipografi, warna teks sekunder, label, tabel, tombol, input, dan notifikasi diperjelas untuk keterbacaan.
+3. Form bahan baku diurutkan menjadi: Nama barang, Isi kemasan, Satuan, Harga beli kemasan.
+4. Field satuan menyediakan saran singkatan: gr, kg, ml, L, pcs, dus, karton, pack, botol, sachet, cup. Tetap dapat mengetik satuan lain.
+5. Struktur penyimpanan bahan baku tidak diubah: name, unit, price, pack. Ini menjaga kompatibilitas dengan Google Sheets yang sudah ada.
+
+VALIDASI:
+- node --check app.js: lulus
+- node --check netlify/functions/api.js: lulus
+- Belum dilakukan deployment ke Netlify atau uji end-to-end terhadap Google Sheets pengguna.
