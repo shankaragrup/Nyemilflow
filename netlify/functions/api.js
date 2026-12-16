@@ -37,6 +37,7 @@ exports.handler = async (event) => {
   }
 };
 
+
 function validToken(token, secret) {
   try {
     const [body, signature, extra] = token.split(".");
