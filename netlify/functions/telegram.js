@@ -1,7 +1,12 @@
 const APPS_SCRIPT_URL = process.env.APPS_SCRIPT_URL;
 const API_SECRET = process.env.API_SECRET;
 const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
-const ALLOWED_CHAT_ID = String(process.env.TELEGRAM_ALLOWED_CHAT_ID || '');
+const ALLOWED_CHAT_IDS = new Set(
+  String(process.env.TELEGRAM_ALLOWED_CHAT_ID || '')
+    .split(/[\s,;]+/)
+    .map(id => id.trim())
+    .filter(Boolean)
+);
 const WEBHOOK_SECRET = process.env.TELEGRAM_WEBHOOK_SECRET || '';
 
 exports.handler = async (event) => {
@@ -15,8 +20,9 @@ exports.handler = async (event) => {
     const update = JSON.parse(event.body || '{}');
     if (update.callback_query) {
       const chatId = String(update.callback_query.message?.chat?.id || '');
+      const actorId = String(update.callback_query.from?.id || '');
       await answerCallback(update.callback_query.id);
-      if (!isAllowed(chatId)) return json(200, { ok: true });
+      if (!isAllowed(actorId) || !isAllowed(chatId)) return json(200, { ok: true });
       await handleCallback(chatId, update.callback_query.data || '');
       return json(200, { ok: true });
     }
@@ -25,8 +31,8 @@ exports.handler = async (event) => {
     const chatId = String(message.chat.id);
     const text = message.text.trim();
 
-    if (!ALLOWED_CHAT_ID) {
-      await sendMessage(chatId, `Bot sudah menerima pesan. Chat ID Anda: ${chatId}\n\nAdmin: masukkan angka ini ke Environment Variable TELEGRAM_ALLOWED_CHAT_ID di Netlify, lalu deploy ulang. Setelah itu bot hanya melayani akun ini.`);
+    if (ALLOWED_CHAT_IDS.size === 0) {
+      await sendMessage(chatId, `Bot sudah menerima pesan. Chat ID Anda: ${chatId}\n\nAdmin: masukkan satu atau beberapa Chat ID yang diizinkan ke Environment Variable TELEGRAM_ALLOWED_CHAT_ID di Netlify, pisahkan dengan koma, lalu deploy ulang.`);
       return json(200, { ok: true });
     }
     if (!isAllowed(chatId)) {
@@ -81,7 +87,7 @@ exports.handler = async (event) => {
   }
 };
 
-function isAllowed(chatId) { return Boolean(ALLOWED_CHAT_ID) && chatId === ALLOWED_CHAT_ID; }
+function isAllowed(chatId) { return ALLOWED_CHAT_IDS.has(String(chatId)); }
 function parseIngredient(s) {
   // Example: Susu UHT 1 L harga 20000 | Susu UHT 1000 ml Rp 20.000
   const m = s.match(/^(.+?)\s+([\d.,]+)\s*(gr|g|gram|kg|ml|mililiter|l|liter|pcs|pc|dus|karton|pack|botol|sachet|cup)\s+(?:harga\s*)?(?:rp\s*)?([\d.,]+)$/i);
