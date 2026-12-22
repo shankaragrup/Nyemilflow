@@ -60,3 +60,17 @@ input:focus,select:focus{border-color:#4e8ed2;box-shadow:0 0 0 3px #e5f1ff}
   th{font-size:11px}td{font-size:13px}
   .modal{padding:20px}
 }
+
+/* Kalkulator HPP: estimasi biaya lebih mudah dibaca dan tombol reset */
+.recipe-line .line-cost{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 7px;border-radius:7px;background:#eaf3ff;color:#174f89;font-size:13px;font-weight:800;text-align:center;white-space:nowrap}
+.hpp-actions{display:grid;grid-template-columns:1.5fr 1fr;gap:10px;margin-top:5px}
+.hpp-actions button{min-height:46px;font-size:13px}
+@media(max-width:720px){.recipe-line .line-cost{font-size:12px;padding:0 4px}.recipe-line{grid-template-columns:minmax(115px,1.2fr) minmax(58px,.6fr) minmax(55px,.6fr) minmax(82px,.85fr) 25px;gap:5px}.hpp-actions{grid-template-columns:1fr}.hpp-actions button{width:100%}}
+
+/* Revisi tata letak tombol HPP: reset kecil di kiri (30%) */
+.hpp-actions{display:flex;flex-direction:row;justify-content:flex-start;align-items:stretch;gap:10px;margin-top:5px}
+.hpp-actions #resetHpp{order:0;flex:0 0 30%;width:30%;min-height:46px;padding-left:8px;padding-right:8px}
+.hpp-actions #calculateHpp{order:1;flex:1 1 70%;min-height:46px}
+@media(max-width:720px){.hpp-actions{display:flex;flex-direction:row}.hpp-actions #resetHpp{flex:0 0 30%;width:30%}.hpp-actions #calculateHpp{flex:1 1 70%}}
+/* Estimasi: pertahankan posisi dan tampilan lama, besarkan font saja */
+.recipe-line .line-cost{display:inline;text-align:right;background:transparent;padding:0;border-radius:0;min-height:0;color:#536b83;font-size:13px;font-weight:800;white-space:nowrap}
